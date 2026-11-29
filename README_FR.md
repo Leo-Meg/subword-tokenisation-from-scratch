@@ -5,7 +5,7 @@ Byte Pair Encoding et WordPiece implémentés from scratch, sans aucune dépenda
 **Léo Mégret**  
 Master Linguistique Informatique, Université Paris Cité
 
-> **État du dépôt** — étape 3 sur 4.
+> **État du dépôt** — étape 2 sur 4.
 
 ---
 
@@ -29,9 +29,8 @@ système traite-t-il toutes les langues à égalité.
 |---|---|---|---:|---|
 | **1** | Byte Pair Encoding écrit à la main | `src/bpe.py` | 15 | [`byte-pair-encoding`](notes/byte-pair-encoding.md) |
 | **2** | WordPiece, et pourquoi le critère de fusion change tout | `src/wordpiece.py` | 12 | [`wordpiece`](notes/wordpiece.md) |
-| **3** | Mesurer un tokeniseur : fertilité, compression, coût | `src/evaluation.py` | 13 | [`evaluer-un-tokeniseur`](notes/evaluer-un-tokeniseur.md) |
 
-**40** tests au total.
+**27** tests au total.
 
 ---
 
@@ -43,19 +42,15 @@ Sans dictionnaire et sans annotation, BPE retrouve des morphèmes. Les première
 **2. WordPiece, et pourquoi le critère de fusion change tout**  
 Même corpus, même taille de vocabulaire, une ligne de différence dans le critère : le recouvrement de Jaccard entre les deux vocabulaires est de 0,18.
 
-**3. Mesurer un tokeniseur : fertilité, compression, coût**  
-Le gain par jeton ajouté décroît quand le vocabulaire grandit — 0,0085 puis 0,0061 — donc la taille du vocabulaire est une décision économique, pas technique.
-
 ---
 
 ## Lancer le code
 
 ```bash
-python -m src.evaluation
+python -m src.wordpiece
 
 python -m tests.test_bpe
 python -m tests.test_wordpiece
-python -m tests.test_evaluation
 ```
 
 ---
