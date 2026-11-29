@@ -5,7 +5,7 @@ Byte Pair Encoding et WordPiece implémentés from scratch, sans aucune dépenda
 **Léo Mégret**  
 Master Linguistique Informatique, Université Paris Cité
 
-> **État du dépôt** — étape 3 sur 4.
+> **État du dépôt** — étape 4 sur 4.
 
 ---
 
@@ -30,8 +30,9 @@ système traite-t-il toutes les langues à égalité.
 | **1** | Byte Pair Encoding écrit à la main | `src/bpe.py` | 15 | [`byte-pair-encoding`](notes/byte-pair-encoding.md) |
 | **2** | WordPiece, et pourquoi le critère de fusion change tout | `src/wordpiece.py` | 12 | [`wordpiece`](notes/wordpiece.md) |
 | **3** | Mesurer un tokeniseur : fertilité, compression, coût | `src/evaluation.py` | 13 | [`evaluer-un-tokeniseur`](notes/evaluer-un-tokeniseur.md) |
+| **4** | Ce que la tokenisation fait subir aux langues | `src/typologie.py` | 14 | [`typologie-des-langues`](notes/typologie-des-langues.md) |
 
-**40** tests au total.
+**54** tests au total.
 
 ---
 
@@ -46,16 +47,20 @@ Même corpus, même taille de vocabulaire, une ligne de différence dans le crit
 **3. Mesurer un tokeniseur : fertilité, compression, coût**  
 Le gain par jeton ajouté décroît quand le vocabulaire grandit — 0,0085 puis 0,0061 — donc la taille du vocabulaire est une décision économique, pas technique.
 
+**4. Ce que la tokenisation fait subir aux langues**  
+Avec un tokeniseur dominé par l'anglais, le turc paie ×4,79 jetons pour le même contenu. À parts égales à l'entraînement, la prime tombe à ×1,16. La taxe est dans les données, pas dans l'algorithme.
+
 ---
 
 ## Lancer le code
 
 ```bash
-python -m src.evaluation
+python -m src.typologie
 
 python -m tests.test_bpe
 python -m tests.test_wordpiece
 python -m tests.test_evaluation
+python -m tests.test_typologie
 ```
 
 ---
